@@ -5,66 +5,41 @@
 </script>
 
 <template>
-  <!-- 【积木的骨架区】 -->
-  <!-- nav 是 HTML5 里的语义化标签，专门用来包裹导航栏，本质上和 div 一样 -->
-  <nav class="nav-bar">
-    <!-- 左边的 Logo 或公司名字 -->
-    <div class="logo">
-      JCC SHOES
-    </div>
+  <!-- 【积木的骨架与皮肤区 (Tailwind 魔法)】 -->
+  
+  <!-- nav 外层大盒子： -->
+  <!-- flex: 开启弹性布局（让里面的 Logo 和链接排成一行） -->
+  <!-- justify-between: 水平两端对齐（Logo在最左，链接在最右，中间留空） -->
+  <!-- items-center: 垂直居中对齐 -->
+  <!-- bg-gray-50: 背景(bg)为极浅灰色(50代表灰度，数值越小越浅，白到黑是50~950) -->
+  <!-- px-8: 水平方向的内边距(padding-x)为8档（32px） -->
+  <!-- py-4: 垂直方向的内边距(padding-y)为4档（16px） -->
+  <!-- border-b: 在底部(bottom)加一条边框线 -->
+  <!-- border-gray-200: 边框线颜色为浅灰色 -->
+  <nav class="flex justify-between items-center bg-gray-50 px-8 py-4 border-b border-gray-200">
     
-    <!-- 右边的导航链接列表 -->
-    <!-- ul 是无序列表 (unordered list)，li 是列表里的每一项 (list item) -->
-    <ul class="nav-links">
-      <!-- a 标签是超链接 (anchor)，href="#" 表示点击后暂时哪都不跳 -->
-      <li><a href="#">首页</a></li>
-      <li><a href="#">产品展示</a></li>
-      <li><a href="#">关于我们</a></li>
-      <li><a href="#">联系方式</a></li>
+    <!-- Logo 区块： -->
+    <!-- text-2xl: 字体大小设为 2 Extra Large (超大) -->
+    <!-- font-bold: 字体加粗 -->
+    <!-- text-orange-600: 文字颜色设为橙色 (600是色彩浓度) -->
+    <div class="text-2xl font-bold text-orange-600">JCC SHOES</div>
+    
+    <!-- 右侧链接列表： -->
+    <!-- flex: 让列表里的 4 个 <li> 也横向排成一行 -->
+    <!-- gap-8: 元素之间的间距(gap)设为8档，完美替代了以前繁琐的 margin -->
+    <ul class="flex gap-8">
+      
+      <!-- 链接单项： -->
+      <!-- text-gray-700: 默认文字颜色深灰 -->
+      <!-- font-medium: 字体中等粗细 (比普通稍微粗一点点) -->
+      <!-- hover:text-orange-600: 【核心互动】鼠标悬停(hover)时，文字变成橙色 -->
+      <!-- transition-colors: 颜色变化时带有平滑的过渡动画，拒绝生硬闪烁 -->
+      <li><a href="#" class="text-gray-700 font-medium hover:text-orange-600 transition-colors">首页</a></li>
+      <li><a href="#" class="text-gray-700 font-medium hover:text-orange-600 transition-colors">发展历程</a></li>
+      <li><a href="#" class="text-gray-700 font-medium hover:text-orange-600 transition-colors">品牌矩阵</a></li>
+      <li><a href="#" class="text-gray-700 font-medium hover:text-orange-600 transition-colors">核心优势</a></li>
+      <li><a href="#" class="text-gray-700 font-medium hover:text-orange-600 transition-colors">联系我们</a></li>
     </ul>
   </nav>
 </template>
 
-<style scoped>
-/* 【积木的皮肤区】 */
-.nav-bar {
-  /* display: flex 是现代网页布局的神器！它让里面的东西自动排成一行 */
-  display: flex; 
-  /* space-between 意思是：最左边和最右边的元素靠边站，中间留出空白 */
-  justify-content: space-between; 
-  /* 垂直方向上居中对齐 */
-  align-items: center; 
-  /* 给导航栏加一点背景色和内边距 */
-  background-color: #e9b4df42;
-  padding: 15px 30px;
-  /* 底部加一条细细的边框 */
-  border-bottom: 1px solid #eaeaea; 
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: #fa8536ab; /* 给个亮一点的橙色，假设这是你爸公司的品牌色 */
-}
-
-/* 去掉 ul 列表默认的前面的小黑点 */
-.nav-links {
-  list-style: none;
-  display: flex; /* 让四个链接也排成一行 */
-  gap: 20px;     /* 链接之间隔开 20 像素 */
-  margin: 0;
-  padding: 0;
-}
-
-/* 去掉 a 标签默认的下划线，改个颜色 */
-.nav-links a {
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-}
-
-/* 鼠标悬停（hover）在链接上时，颜色变橙色 */
-.nav-links a:hover {
-  color: #d35400;
-}
-</style>

@@ -3,62 +3,37 @@
 </script>
 
 <template>
-  <!-- 【积木的骨架区】 -->
-  <!-- footer 是 HTML5 的语义化标签，专门用于网页底部的页脚 -->
-  <footer class="footer">
-    <div class="footer-content">
-      <!-- 左边放版权信息 -->
-      <p>&copy; 2026 JCC SHOES. 保留所有权利。</p>
+  <!-- 【积木的骨架与皮肤区 (Tailwind 重构版)】 -->
+  
+  <!-- footer 外层大盒子： -->
+  <!-- bg-slate-800: 背景深石板灰 (近似原来的 #2c3e50) -->
+  <!-- text-slate-200: 文字浅灰 (近似 #ecf0f1) -->
+  <!-- py-8: 上下内边距 32px -->
+  <!-- mt-auto: (Margin Top Auto) 这个极其重要！它能把页脚死死地推到页面最底部 -->
+  <footer class="bg-slate-800 text-slate-200 py-8 mt-auto">
+    
+    <!-- 内容容器 (footer-content)： -->
+    <!-- flex justify-between items-center: 两端对齐的弹性盒子 -->
+    <!-- max-w-6xl: 最大宽度 72rem (约1152px) -->
+    <!-- mx-auto: 水平绝对居中 -->
+    <!-- px-8: 左右内边距 32px，防止屏幕太小时文字贴边 -->
+    <div class="flex justify-between items-center max-w-6xl mx-auto px-8">
       
-      <!-- 右边放一些简单的链接，比如隐私政策等 -->
-      <ul class="footer-links">
-        <li><a href="#">关于我们</a></li>
-        <li><a href="#">隐私政策</a></li>
-        <li><a href="#">服务条款</a></li>
+      <!-- 左侧版权信息：字号变小一点 (text-sm) -->
+      <p class="text-sm">&copy; 2026 JCC SHOES. 保留所有权利。</p>
+      
+      <!-- 右侧链接列表：横向排列 (flex)，间距 (gap-6) -->
+      <ul class="flex gap-6">
+        <!-- text-slate-400: 链接默认偏灰 -->
+        <!-- hover:text-white: 悬停时变成纯白 -->
+        <!-- transition-colors: 平滑过渡动画 -->
+        <!-- text-sm: 字号偏小 -->
+        <li><a href="#" class="text-slate-400 text-sm hover:text-white transition-colors">关于我们</a></li>
+        <li><a href="#" class="text-slate-400 text-sm hover:text-white transition-colors">隐私政策</a></li>
+        <li><a href="#" class="text-slate-400 text-sm hover:text-white transition-colors">服务条款</a></li>
       </ul>
     </div>
   </footer>
 </template>
 
-<style scoped>
-/* 【积木的皮肤区】 */
-.footer {
-  /* 页脚通常用深色背景，显得稳重，也能和上面的白色内容区区分开 */
-  background-color: #2c3e50;
-  color: #ecf0f1; /* 文字用浅灰色，保证在深色背景上的可读性 */
-  padding: 20px 0; /* 上下内边距 20px，左右 0 */
-  /* 让页脚总是贴在最底部的一种小技巧，以后会详细讲，这里先用上 */
-  margin-top: auto; 
-}
 
-.footer-content {
-  /* 又见 Flex！用来把左边的版权和右边的链接分到两边 */
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  /* 限制一下最大宽度，别让它在超大屏幕上拉得太开 */
-  max-width: 1200px;
-  margin: 0 auto; /* 盒子本身居中 */
-  padding: 0 30px; /* 左右稍微留点边距，别贴着屏幕边缘 */
-}
-
-/* 右侧链接列表的样式 */
-.footer-links {
-  list-style: none; /* 去掉小黑点 */
-  display: flex;    /* 横向排列 */
-  gap: 15px;        /* 链接间距 */
-  margin: 0;
-  padding: 0;
-}
-
-.footer-links a {
-  color: #bdc3c7;
-  text-decoration: none;
-  font-size: 0.9rem; /* 页脚字稍微小一点 */
-  transition: color 0.3s;
-}
-
-.footer-links a:hover {
-  color: #ffffff; /* 悬停时变纯白 */
-}
-</style>

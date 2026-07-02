@@ -1,43 +1,49 @@
 <script setup>
-// 【JavaScript 区域】
-// 这里是写业务逻辑的地方，目前我们还不需要写逻辑。
-// 等搭好积木后，我们会在这里 "import" (导入) 那些积木。
+// 引入 Vue 的响应式魔法
+import { ref } from 'vue'
+
 import Navbar from './components/Navbar.vue'
 import HeroSection from './components/HeroSection.vue'
 import Footer from './components/Footer.vue'
+
+// 【核心逻辑】：创建一个状态变量，记录用户是否已经点击了“进入”
+// 初始状态为 false (还没进入)
+const hasEntered = ref(false)
+
+// 当听到 HeroSection 喊出 'enterSite' 时，执行这个函数
+const startExperience = () => {
+  hasEntered.value = true // 状态反转：已进入！
+}
 </script>
 
 <template>
-  <!-- 【HTML 结构区域】 -->
-  <!-- div: 是网页里最常用的"盒子"，用来把里面的内容包在一起，方便整体控制位置 -->
-  <!-- 引入 Navbar 组件 -->
-  <Navbar />
-  <!-- 引入 HeroSection 组件 -->
-  <HeroSection />
-  <!-- 引入 Footer 组件 -->
-  <div class="app-container">
-    <!-- h1: Heading 1，页面里最大的一级标题。通常一个页面只有一个 -->
-    <h1>JCC Web - 外贸女鞋展示</h1>
+  <!-- 【主舞台区域】 -->
+  <!-- 极简重构：外层加一个大盒子，为以后的全屏布局做准备 -->
+  <!-- min-h-screen: 让整个网站的最小高度等于浏览器屏幕的高度 (100vh) -->
+  <!-- flex flex-col: 开启垂直方向的弹性布局，方便上下排列积木 -->
+  <div class="min-h-screen flex flex-col relative">
     
-    <!-- p: Paragraph，段落标签，用来写普通正文 -->
-    <p>我们的第一个现代前端骨架搭建成功！</p>
+    <!-- 状态 A：如果还没有进入 (!hasEntered)，就只显示全屏巨幕 -->
+    <!-- @enter-site="startExperience": 监听巨幕发出的 'enterSite' 信号，一旦听到，就执行 startExperience 函数 -->
+    <template v-if="!hasEntered">
+      <HeroSection @enter-site="startExperience" />
+    </template>
+
+    <!-- 状态 B：如果已经进入了 (hasEntered 为 true)，就显示真正的网站结构 -->
+    <template v-else>
+      <!-- 1. 顶部导航栏 -->
+      <Navbar />
+      
+      <!-- 这里留作以后放真正的网页内容 (比如品牌历程、优势等) -->
+      <main class="flex-grow flex justify-center items-center bg-gray-50">
+        <p class="text-gray-400 text-xl">[ 真正的网站内容区，待建设... ]</p>
+      </main>
+      
+      <!-- 3. 底部页脚 -->
+      <Footer />
+    </template>
+    
   </div>
-  <Footer />
 </template>
 
-<style scoped>
-/* 【CSS 样式区域】 */
-/* scoped 魔法：这里的样式只在这个 App.vue 文件里生效，不会跑到外面去捣乱 */
 
-/* .app-container：控制上面那个 class="app-container" 的 div 盒子 */
-.app-container {
-  text-align: center; /* 盒子里的文字全部居中对齐 */
-  padding: 50px;      /* 盒子的内边距（文字距离盒子边缘的距离）是 50 像素 */
-  font-family: sans-serif; /* 字体设置为无衬线字体（比较现代、干净的字体） */
-}
-
-/* h1：专门控制上面的 <h1> 标签 */
-h1 {
-  color: #333; /* 文字颜色设置为深灰色（#000是纯黑，#333是高级一点的深灰） */
-}
-</style>
