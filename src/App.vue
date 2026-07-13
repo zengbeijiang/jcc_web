@@ -4,9 +4,13 @@ import { ref } from 'vue'
 
 import Navbar from './components/Navbar.vue'
 import HeroSection from './components/HeroSection.vue'
+import MainCarousel from './components/MainCarousel.vue'
+import AboutSection from './components/AboutSection.vue'
+import BrandsSection from './components/BrandsSection.vue'
+import NewsSection from './components/NewsSection.vue'
 import Footer from './components/Footer.vue'
 
-// 【核心逻辑】：创建一个状态变量，记录用户是否已经点击了“进入”
+// 创建一个状态变量，记录用户是否已经点击了“进入”
 // 初始状态为 false (还没进入)
 const hasEntered = ref(false)
 
@@ -34,9 +38,19 @@ const startExperience = () => {
       <!-- 1. 顶部导航栏 -->
       <Navbar />
       
-      <!-- 这里留作以后放真正的网页内容 (比如品牌历程、优势等) -->
-      <main class="flex-grow flex justify-center items-center bg-gray-50">
-        <p class="text-gray-400 text-xl">[ 真正的网站内容区，待建设... ]</p>
+      <!-- 2. 主内容区：先放轮播图 -->
+      <main class="flex-grow bg-white">
+        <!-- 内部首页轮播图 -->
+        <MainCarousel />
+        
+        <!-- 品牌历程/关于我们区块 -->
+        <AboutSection />
+        
+        <!-- 品牌矩阵区块 -->
+        <BrandsSection />
+        
+        <!-- 最新动态/公司生活区块 -->
+        <NewsSection />
       </main>
       
       <!-- 3. 底部页脚 -->

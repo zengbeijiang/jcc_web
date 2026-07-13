@@ -2,21 +2,20 @@
 import { ref } from 'vue'
 
 // 1. 声明我们要向上级 (App.vue) 发送的信号 (事件)
-// defineEmits 是 Vue 的内置魔法，用来定义组件可以向外“大喊”什么信号
+// defineEmits 是 Vue 的内置魔法，用来定义组件可以向外输送什么信号
 const emit = defineEmits(['enterSite'])
 
 const slogan = ref('深耕全球潮流，赋能中国市场')
 
 // 2. 当用户点击“进入网站”时执行的函数
 const handleEnter = () => {
-  // 向外大喊一声：'enterSite' (有人按了进入按钮啦！)
+  // 向外输送'enterSite' (按了进入按钮)
   emit('enterSite')
 }
 </script>
 
 <template>
   <!-- Hero 区域的骨架与皮肤 (Tailwind 重构版) -->
-  
   <!-- 外层大盒子 (.hero-container) -->
   <!-- min-h-screen: 让高度占满整个屏幕 (100vh) -->
   <!-- overflow-hidden: 确保里面的视频如果超出屏幕比例，超出的部分会被隐藏，不出现滚动条 -->
@@ -36,8 +35,8 @@ const handleEnter = () => {
     <!-- 暗色遮罩层 (Overlay)： -->
     <!-- 为什么要有遮罩？因为图片可能很亮/很花，直接放白字会看不清。加一层半透明的黑底，能保证文字的绝对清晰。 -->
     <!-- absolute inset-0: 绝对定位，铺满整个父元素(section) -->
-    <!-- bg-black/50: 黑色背景，透明度 50% (这就是 Tailwind v4 的透明度快捷语法) -->
-    <div class="absolute inset-0 bg-black/50"></div>
+    <!-- bg-black/20: 黑色背景，透明度 20% (这就是 Tailwind v4 的透明度快捷语法) -->
+    <div class="absolute inset-0 bg-black/20"></div>
     
     <!-- 内容容器： -->
     <!-- relative: 因为外层有遮罩了，内容必须要设置为 relative 才能“浮”在遮罩上面，否则会被遮罩盖住 -->
